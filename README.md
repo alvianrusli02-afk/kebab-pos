@@ -8,18 +8,17 @@ selling, cash and QRIS checkout, queue numbers, receipt preview (58mm). Works wi
 Printing (Phase 5), cloud and Google Sheets sync (Phase 6), sales history, voids and staff (Phase 7).
 Sales stay on the tablet only. Use this build for TESTING, not for real sales.
 
-## Get the APK with GitHub (no Android Studio needed)
-1. Create a free account at github.com, then a new PRIVATE repository.
-2. Upload everything in this folder, including the hidden .github folder.
-3. Open the repository's Actions tab and wait for "Build test APK".
-4. Download "kasir-kebab-test-apk" from the finished run, unzip it, copy the APK to the tablet and install it.
-The app installs as "Kasir Kebab (uji)". Test builds are signed with a throwaway key kept in the Actions cache. If GitHub drops the cache
-(after about a week without builds), uninstall the old test app before installing the new one.
+## Get the APK
+1. Open the Actions tab, then the newest "Build test APK" run with a green tick.
+2. Under Artifacts, download "kasir-kebab-test-apk" (sign in to GitHub first) and unzip it.
+3. Copy app-debug.apk to the tablet, open it and allow installing from that source.
+The app installs as "Kasir Kebab (uji)". Test builds are signed with a throwaway key kept in the
+Actions cache. If GitHub drops the cache (after about a week without builds), uninstall the old test
+app before installing the new one; this erases its test data.
 
 ## Checks
-Passed: core logic (cart, money, dates, PIN, 58mm receipt layout).
-Type-checked with stand-ins for Android libraries: data and view-model code.
-NOT compiled: the screens. No real build has run yet, so expect the first one to need fixes.
+Passed: core logic (cart, money, dates, PIN, 58mm receipt layout) and a full build of the test APK.
+NOT done: the app has not been run on a tablet or emulator.
 The Supabase SQL (supabase/) passed local tests in Phase 3; it is not on a real project yet.
 
 ## Set up Supabase (only needed for Phase 6)
